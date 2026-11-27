@@ -1,0 +1,6 @@
+id,chars,structure,angle,visual,topic_source,topic_days
+post-1,1320,story,contrarian,screenshot,example source A (made-up),6
+post-2,1410,numbered_list,how-to,diagram,example source B (made-up),12
+post-3,980,single_line,observation,none,example source C (made-up),3
+post-4,1380,numbered_list,framework,diagram,,
+post-5,1290,hot_take,contrarian,none,example source D (made-up),41
