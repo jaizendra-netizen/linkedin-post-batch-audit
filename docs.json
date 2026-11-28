@@ -1,0 +1,10 @@
+{
+  "name": "linkedin-post-batch-audit",
+  "description": "Crystal CLI that audits a batch of LinkedIn posts: length band, numbered-list cap, 30-day topic gate with a source, comment fit and commenters ranked above likers.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

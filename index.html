@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>linkedin-post-batch-audit | OneGTMLab</title>
+<meta name="description" content="Crystal CLI that audits a batch of LinkedIn posts: length band, numbered-list cap, 30-day topic gate with a source, comment fit and commenters ranked above likers.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">linkedin-post-batch-audit</h1>
+<p dir="auto">A small Crystal command-line tool that audits a batch of LinkedIn posts against the steps in the<br>
+<a href="https://www.onegtmlab.dev/growth-playbooks/linkedin-content-strategy">LinkedIn Content Strategy playbook</a>. The playbook's<br>
+point is that a founder's LinkedIn works when it sounds like the founder, talks about what buyers are already discussing and<br>
+feeds the people who engage into the sales system. This tool does the counting for the steps that need numbers. It reads<br>
+CSV files and checks them; it never writes a post for you.</p>
+<h2 dir="auto">1. Audit a batch</h2>
+<p dir="auto">The playbook sets a length band for the audience (not for whichever reference profile writes the longest posts), counts every<br>
+post against it, caps numbered lists at 40% of a batch, gates every topic on active discussion in the last 30 days with the<br>
+source noted, and keeps a variety table across structure, angle and visual.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">crystal build src/cli.cr -o post-audit
+./post-audit batch examples/posts.csv --min 1200 --max 1500</pre></div>
+<p dir="auto">The CSV is <code class="notranslate">id,chars,structure,angle,visual,topic_source,topic_days</code>. Use <code class="notranslate">numbered_list</code> for the structure of a numbered-list<br>
+post. The report shows, per post, where it sits against your band (below, inside or above) and whether its topic passed the<br>
+gate (a source is noted, and it was discussed within 30 days). It then prints the numbered-list share against the 40% limit and<br>
+a count of each structure, angle and visual. The exit code is 1 when anything fails. The band is yours to set; the numbers in<br>
+<code class="notranslate">examples/</code> are made up.</p>
+<h2 dir="auto">2. Check a comment</h2>
+<p dir="auto">Comments on other people's posts are one to three sentences, pick one specific line and end with a real question.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">./post-audit comment <span class="pl-s"><span class="pl-pds">"</span>That second point matches what I saw. Which sample did you use?<span class="pl-pds">"</span></span></pre></div>
+<p dir="auto">It counts sentences and checks that the comment ends with a question. Whether the question is a real one is for you to judge.</p>
+<h2 dir="auto">3. Rank the people who respond</h2>
+<p dir="auto">The playbook captures commenters and engagers as signals, ranks commenters above likers and filters by company fit before<br>
+anyone is contacted.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">./post-audit responders examples/responders.csv</pre></div>
+<p dir="auto">The CSV is <code class="notranslate">name,type</code> with type <code class="notranslate">commenter</code> or <code class="notranslate">liker</code>. Commenters come first and each group keeps its input order. Company<br>
+fit is a separate step, not done here.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">crystal spec</pre></div>
+<p dir="auto">Every name, source and figure in <code class="notranslate">examples/</code> is made up. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/linkedin-post-batch-audit">github.com/jaizendra-netizen/linkedin-post-batch-audit</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
